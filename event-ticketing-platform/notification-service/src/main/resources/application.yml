@@ -1,0 +1,55 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ticketing_db}
+    username: ${SPRING_DATASOURCE_USERNAME:ticketing_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:ticketing_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    table: flyway_schema_history_notification
+    baseline-on-migrate: true
+    baseline-version: 0
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  security:
+    jwt-secret: ${APP_JWT_SECRET:event-ticketing-platform-super-secret-jwt-key-2026-change-in-prod}
+    jwt-expiration-seconds: 86400
+  kafka:
+    topics:
+      booking-created: booking.created
+      payment-completed: payment.completed
+      payment-failed: payment.failed
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [service=notification-service] [requestId=%X{requestId:-N/A}] %logger{36} - %msg%n"

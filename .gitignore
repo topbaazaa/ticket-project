@@ -1,0 +1,67 @@
+# ==========================================
+# Secrets & Environment Variables (DO NOT COMMIT)
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.crt
+secrets/
+application-local.yml
+application-local.properties
+application-prod.yml
+application-prod.properties
+application-secret.yml
+docker-compose.override.yml
+
+# ==========================================
+# Java / Maven
+# ==========================================
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+.mvn/timing.properties
+!.mvn/wrapper/maven-wrapper.jar
+
+# ==========================================
+# Node / React / Vite
+# ==========================================
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+**/coverage/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# Logs, IDEs & OS
+# ==========================================
+*.log
+logs/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
